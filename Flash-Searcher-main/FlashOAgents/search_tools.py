@@ -62,10 +62,15 @@ def read_page_jina(url: str) -> str:
 def read_page_crawl4ai(url: str) -> str:
     """Read and return the content of a webpage using crawl4ai."""
     try:
-        from crawl4ai import AsyncWebCrawler
+        from crawl4ai import AsyncWebCrawler, BrowserConfig
         
         async def _crawl():
-            async with AsyncWebCrawler() as crawler:
+            browser_config = BrowserConfig(
+                browser_type="chromium",
+                chrome_channel=os.getenv("CRAWL4AI_CHROME_CHANNEL", "msedge"),
+                headless=True,
+            )
+            async with AsyncWebCrawler(config=browser_config) as crawler:
                 result = await crawler.arun(url=url)
                 return result.markdown or ""
         

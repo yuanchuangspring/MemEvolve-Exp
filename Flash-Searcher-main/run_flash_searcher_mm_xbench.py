@@ -292,6 +292,9 @@ def process_item(item, model_config, summary_interval, prompts_type, max_steps, 
                         "status": "success",
                         "is_correct": is_correct,
                         "full_query": question,
+                        "golden_answer": golden_answer,
+                        "extracted_answer": extracted_answer,
+                        "grader_explanation": grader_explanation,
                     }
                 )
                 success, msg = memory_provider.take_in_memory(trajectory_data)
@@ -341,6 +344,7 @@ def process_item(item, model_config, summary_interval, prompts_type, max_steps, 
                         "status": "error",
                         "is_correct": False,
                         "full_query": question,
+                        "golden_answer": golden_answer,
                     }
                 )
                 success, msg = memory_provider.take_in_memory(trajectory_data)

@@ -1,0 +1,25 @@
+.DS_Store
+**/.DS_Store
+**/__pycache__/
+*.pyc
+
+# Local secrets
+.env
+*.env
+!Flash-Searcher-main/experiment.env.example
+!Flash-Searcher-main/.env.example
+
+# Local experiment outputs and logs
+Flash-Searcher-main/runs/
+Flash-Searcher-main/xbench_*_output/
+Flash-Searcher-main/xbench_output/
+Flash-Searcher-main/screenshot_test_output/
+Flash-Searcher-main/*trajectory*.html
+Flash-Searcher-main/xbench_model_output_visualization.html
+
+# Local memory/state/model caches
+Flash-Searcher-main/storage/
+!Flash-Searcher-main/storage/.gitkeep
+
+# External benchmark checkout / decrypted benchmark artifacts
+Flash-Searcher-main/xbench-evals-main/

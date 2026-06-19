@@ -36,6 +36,8 @@ class MemoryType(Enum):
     DYNAMIC_CHEATSHEET = "dynamic_cheatsheet"
     AGENT_WORKFLOW_MEMORY = "agent_workflow_memory"
     EVOLVER = "evolver"
+    SAMPLE_ROUTED_HYBRID_MEMORY = "sample_routed_hybrid_memory"
+    CONTRASTIVE_MEMORY_EVOLUTION = "contrastive_memory_evolution"
 # add new memory type upside this line(Enum)
 
 # Provider mapping for dynamic loading
@@ -59,6 +61,8 @@ PROVIDER_MAPPING = {
     MemoryType.DYNAMIC_CHEATSHEET:("DynamicCheatsheetProvider","dynamic_cheatsheet_provider"),
     MemoryType.AGENT_WORKFLOW_MEMORY: ("AgentWorkflowMemoryProvider", "agent_workflow_memory_provider"),
     MemoryType.EVOLVER: ("EvolverMemoryProvider", "evolver_memory_provider"),
+    MemoryType.SAMPLE_ROUTED_HYBRID_MEMORY: ("SampleRoutedHybridMemoryProvider", "sample_routed_hybrid_memory_provider"),
+    MemoryType.CONTRASTIVE_MEMORY_EVOLUTION: ("ContrastiveMemoryEvolutionProvider", "contrastive_memory_evolution_provider"),
 # add new memory type upside this line(PROVIDER_MAPPING)
 }
 

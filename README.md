@@ -23,6 +23,68 @@ Our framework, **MemEvolve**, enables both the memory content and the memory sys
 
 ---
 
+## SAI Memory Evolution Extensions
+
+This fork adds two experimental memory systems for Flash-Searcher / EvolveLab:
+
+| Provider | Idea | Implementation |
+| --- | --- | --- |
+| `sample_routed_hybrid_memory` | A MoE-style sample router selects and weights episodic, procedural, and semantic/tool memories per task. | `Flash-Searcher-main/EvolveLab/providers/sample_routed_hybrid_memory_provider.py` |
+| `contrastive_memory_evolution` | Successful trajectories generate memories; failed trajectories act as negative boundaries that narrow when a memory should be used. | `Flash-Searcher-main/EvolveLab/providers/contrastive_memory_evolution_provider.py` |
+
+Both providers are registered in:
+
+```text
+Flash-Searcher-main/EvolveLab/memory_types.py
+Flash-Searcher-main/EvolveLab/config.py
+```
+
+Detailed local experiment notes are kept outside the public commit when they
+contain decoded benchmark questions, answers, or trajectories.
+
+### Quick Runs
+
+```bash
+cd Flash-Searcher-main
+
+# Sample-routed hybrid memory
+PROVIDERS=sample_routed_hybrid_memory \
+TASK_INDICES=1-5 \
+MAX_STEPS=40 \
+TASK_TIMEOUT=900 \
+OUTPUT_DIR=xbench_routed_output \
+RUNS_DIR=runs/xbench_routed \
+OUTPUT_SUFFIX=_max40 \
+python3 run_xbench_three_memories_resumable.py
+
+# Contrastive memory evolution
+PROVIDERS=contrastive_memory_evolution \
+TASK_INDICES=1-5 \
+MAX_STEPS=40 \
+TASK_TIMEOUT=900 \
+OUTPUT_DIR=xbench_contrastive_output \
+RUNS_DIR=runs/xbench_contrastive \
+OUTPUT_SUFFIX=_max40 \
+python3 run_xbench_three_memories_resumable.py
+```
+
+Observed preliminary xBench results:
+
+```text
+sample_routed_hybrid_memory: tasks 1-5 = 5/5; tasks 16-18 = 2/3
+contrastive_memory_evolution: tasks 1-5 = 5/5; tasks 16-18 = 1/3; task 16 after negative-boundary update = 1/1
+```
+
+For API configuration, copy and edit:
+
+```text
+Flash-Searcher-main/experiment.env.example
+```
+
+Do not commit local `.env`, benchmark output JSONL, trajectories, logs, or model caches.
+
+---
+
 ## Setup
 
 ### 1. Environment Setup

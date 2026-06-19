@@ -107,6 +107,50 @@ DEFAULT_CONFIG = {
             "max_neg_examples": 1,
             "prune_threshold": 0.3,
         },
+        MemoryType.SAMPLE_ROUTED_HYBRID_MEMORY: {
+            "model": None,
+            "storage_dir": "./storage/sample_routed_hybrid_memory",
+            "routing_state_path": "./storage/sample_routed_hybrid_memory/routing_state.json",
+            "max_selected_providers": 2,
+            "min_route_weight": 0.18,
+            "enable_in_phase_routing": False,
+            "pass_api_memories": False,
+            "provider_roles": {
+                "episodic": "agent_kb",
+                "procedural": "dynamic_cheatsheet",
+                "semantic_tool": "cerebra_fusion_memory",
+            },
+            "provider_storage_overrides": {
+                "agent_kb": {
+                    "kb_database_path": "./storage/sample_routed_hybrid_memory/agent_kb/agent_kb_database.json"
+                },
+                "dynamic_cheatsheet": {
+                    "store_path": "./storage/sample_routed_hybrid_memory/dynamic_cheatsheet",
+                    "records_file": "dynamic_cheatsheet.json",
+                    "cheatsheet_file": "global_cheatsheet.txt",
+                    "top_k": 1,
+                },
+                "cerebra_fusion_memory": {
+                    "storage_dir": "./storage/sample_routed_hybrid_memory/cerebra_fusion_memory",
+                    "db_path": "./storage/sample_routed_hybrid_memory/cerebra_fusion_memory/cf_database.json",
+                    "tools_storage_path": "./storage/sample_routed_hybrid_memory/cerebra_fusion_memory/tools_storage.py",
+                    "enable_tool_memory": False,
+                    "top_k": 2,
+                },
+            },
+        },
+        MemoryType.CONTRASTIVE_MEMORY_EVOLUTION: {
+            "model": None,
+            "storage_dir": "./storage/contrastive_memory_evolution",
+            "records_file": "contrastive_memories.json",
+            "embedding_model_name": "sentence-transformers/all-MiniLM-L6-v2",
+            "embedding_cache_dir": "./storage/models",
+            "top_k": 2,
+            "merge_threshold": 0.78,
+            "contrast_threshold": 0.42,
+            "max_negative_boundaries": 3,
+            "max_failure_cases": 120,
+        },
         # add new memory type upside this line
 }
 }
