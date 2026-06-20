@@ -151,6 +151,16 @@ DEFAULT_CONFIG = {
             "max_negative_boundaries": 3,
             "max_failure_cases": 120,
         },
+        MemoryType.FALSIFIABLE_MEMORY_EVOLUTION: {
+            "model": None,
+            "storage_dir": "./storage/falsifiable_memory_evolution",
+            "contracts_file": "memory_contracts.json",
+            "top_k": 2,
+            "min_score": 0.18,
+            "min_probe_pass_rate": 0.5,
+            "merge_threshold": 0.62,
+            "max_falsifiers_per_contract": 6,
+        },
         # add new memory type upside this line
 }
 }
