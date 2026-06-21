@@ -151,6 +151,18 @@ DEFAULT_CONFIG = {
             "max_negative_boundaries": 3,
             "max_failure_cases": 120,
         },
+        MemoryType.ANSWER_SCOPE_MEMORY: {
+            "model": None,
+            "storage_dir": "./storage/answer_scope_memory",
+            "records_file": "scope_rules.json",
+            "base_provider": "cerebra_fusion_memory",
+            "top_k_rules": 3,
+            "min_rule_score": 0.22,
+            "enable_base_memory": True,
+            "base_provider_overrides": {
+                "enable_tool_memory": False,
+            },
+        },
         # add new memory type upside this line
 }
 }

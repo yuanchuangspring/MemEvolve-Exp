@@ -38,6 +38,7 @@ class MemoryType(Enum):
     EVOLVER = "evolver"
     SAMPLE_ROUTED_HYBRID_MEMORY = "sample_routed_hybrid_memory"
     CONTRASTIVE_MEMORY_EVOLUTION = "contrastive_memory_evolution"
+    ANSWER_SCOPE_MEMORY = "answer_scope_memory"
 # add new memory type upside this line(Enum)
 
 # Provider mapping for dynamic loading
@@ -63,6 +64,7 @@ PROVIDER_MAPPING = {
     MemoryType.EVOLVER: ("EvolverMemoryProvider", "evolver_memory_provider"),
     MemoryType.SAMPLE_ROUTED_HYBRID_MEMORY: ("SampleRoutedHybridMemoryProvider", "sample_routed_hybrid_memory_provider"),
     MemoryType.CONTRASTIVE_MEMORY_EVOLUTION: ("ContrastiveMemoryEvolutionProvider", "contrastive_memory_evolution_provider"),
+    MemoryType.ANSWER_SCOPE_MEMORY: ("AnswerScopeMemoryProvider", "answer_scope_memory_provider"),
 # add new memory type upside this line(PROVIDER_MAPPING)
 }
 
